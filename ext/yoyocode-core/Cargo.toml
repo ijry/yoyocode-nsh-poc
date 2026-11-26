@@ -1,0 +1,34 @@
+[package]
+name = "yoyocode-core"
+version = "0.1.0"
+edition = "2021"
+keywords = ["nshm"]
+
+[dependencies]
+nsh-core = "0.7"
+dirs = "6"
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "net", "rt-multi-thread", "time", "macros"] }
+axum = { version = "0.8", features = ["ws", "multipart"] }
+base64 = "0.22"
+futures-util = "0.3"
+reqwest = { version = "0.12", features = ["json"] }
+tokio-tungstenite = { version = "0.26", features = ["native-tls"] }
+uuid = { version = "1", features = ["v4"] }
+
+# 直接复用现有 codeg_lib（关闭 tauri-runtime feature），其 _core 逻辑、db、parsers 均可在 NSH 侧使用。
+codeg_lib = { package = "codeg", path = "../../../YoYoCode/src-tauri", default-features = false, optional = true }
+
+[features]
+default = ["use-codeg-lib"]
+use-codeg-lib = ["dep:codeg_lib"]
+
+# Full debug info makes codeg_lib exceed the MSVC archive size limit during
+# `nsh test`'s preliminary cargo test. Preserve line information for debugging.
+[profile.dev.package.codeg]
+debug = "line-tables-only"
+
+# Exercise the host regression with this PoC's pinned native dependency graph.
+[[test]]
+name = "shared-attach-session"
+path = "../../../YoYoCode/src-tauri/tests/ws_attach_session.rs"

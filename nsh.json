@@ -1,0 +1,28 @@
+{
+  "name": "YoYoCode",
+  "id": "app.yoyocode",
+  "version": "0.49.0",
+  "build": 1,
+  "nsh": ">=0.7, <0.8",
+  "singleInstance": true,
+  "schemes": ["yoyocode"],
+  "window": {
+    "title": "YoYoCode",
+    "defaultSize": { "width": 900, "height": 620 },
+    "restoreBounds": true
+  },
+  "updater": {
+    "url": "https://getmcode.lingyun.net/yoyocode-nsh/latest.json",
+    "publicKey": "<replace-with-nsh-keygen-public-key>"
+  },
+  "capabilities": {
+    "windows": { "kinds": ["normal", "dialog", "panel", "overlay"], "overlay": true, "max": 4 },
+    "application": true,
+    "notifications": true,
+    "network": { "hosts": ["getmcode.lingyun.net"] }
+  },
+  "dependencies": {
+    "yoyocode-core": { "path": "ext/yoyocode-core", "features": ["use-codeg-lib"] }
+  }
+}
+

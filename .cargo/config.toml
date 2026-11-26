@@ -1,0 +1,9 @@
+# Development-only PoC profiles. nsh's generated workspace optimizes every
+# dependency at level 3; these two large crates otherwise dominate cold tests.
+[profile.dev.package.nsh-base]
+opt-level = 0
+debug = "line-tables-only"
+
+[profile.dev.package.codeg]
+opt-level = 0
+debug = "line-tables-only"

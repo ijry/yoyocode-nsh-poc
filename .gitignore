@@ -1,0 +1,6 @@
+.nsh/
+target/
+**/target/
+.validation/
+__pycache__/
+*.pyc
